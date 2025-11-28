@@ -1,0 +1,54 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw/data.csv
+      hash: md5
+      md5: 739f3c9177b13d1c15aa060046cfb023
+      size: 23872
+    - path: src/preprocess.py
+      hash: md5
+      md5: 2ab8e0f750cbff914e30110ca223bfa4
+      size: 586
+    outs:
+    - path: data/processed/data.csv
+      hash: md5
+      md5: 478f6c9945e87f23d6e32638adf17e50
+      size: 23960
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/data.csv
+      hash: md5
+      md5: 478f6c9945e87f23d6e32638adf17e50
+      size: 23960
+    - path: src/train.py
+      hash: md5
+      md5: 5413a95a9be73f2e9d3a6cd54153847c
+      size: 3443
+    params:
+      params.yaml:
+        train.max_depth: 5
+        train.n_estimators: 100
+        train.random_state: 42
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 181406298ca000950a7506fa644161ad
+      size: 1119636
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/data.csv
+      hash: md5
+      md5: 478f6c9945e87f23d6e32638adf17e50
+      size: 23960
+    - path: models/model.pkl
+      hash: md5
+      md5: 181406298ca000950a7506fa644161ad
+      size: 1119636
+    - path: src/evaluate.py
+      hash: md5
+      md5: 611a1bb069b3665039ff54a1dab872de
+      size: 1017
